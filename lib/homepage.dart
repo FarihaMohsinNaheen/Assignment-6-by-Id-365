@@ -40,45 +40,42 @@ class Homepage extends StatelessWidget {
                 style: TextStyle(fontSize: 14, color: Colors.black54),
               ),
             ),
-            const SizedBox(height: 20),
-            const Divider(),
+            SizedBox(height: 20),
+            Divider(),
 
-            // HOMEPAGE LIST TILE
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.home),
               title: const Text("Homepage"),
             ),
 
-            const Divider(),
-
-            // ✅ FIXED PROFILE LIST TILE
+            Divider(),
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.person),
               title: const Text("Profile"),
             ),
 
-            const Divider(),
+            Divider(),
 
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.settings),
               title: const Text("Settings"),
             ),
-            const Divider(),
+            Divider(),
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.info),
               title: const Text("About Us"),
             ),
-            const Divider(),
+            Divider(),
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.privacy_tip),
               title: const Text("Privacy Policy"),
             ),
-            const Divider(),
+            Divider(),
             ListTile(
               onTap: () {},
               leading: const Icon(Icons.help),
