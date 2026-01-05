@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'homepage.dart';
+import 'package:project_practice/auth/auth_gate.dart';
 
 class Welcomepage extends StatelessWidget {
   const Welcomepage({super.key});
@@ -10,15 +10,29 @@ class Welcomepage extends StatelessWidget {
       body: Stack(
         children: [
           SizedBox.expand(
-            child: Image.asset("assets/images/g9.png", fit: BoxFit.contain),
+            child: Image.asset("assets/images/g11.png", fit: BoxFit.contain),
           ),
 
           Positioned(
-            top: 80,
+            top: 30,
             left: 20,
             right: 20,
             child: Column(
               children: [
+                // App name
+                Text(
+                  "Green Basket",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.green.shade800,
+                    fontSize: 34,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                // Welcome text
                 Text(
                   "Hello Shopper! Let's fill your cart",
                   textAlign: TextAlign.center,
@@ -32,6 +46,7 @@ class Welcomepage extends StatelessWidget {
             ),
           ),
 
+          //start button
           Positioned(
             top: 600,
             left: 0,
@@ -43,7 +58,7 @@ class Welcomepage extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                       builder: (context) {
-                        return const Homepage();
+                        return AuthGate();
                       },
                     ),
                   );
