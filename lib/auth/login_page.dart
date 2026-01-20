@@ -14,12 +14,10 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
 
-  final TextEditingController _emailController =
-      TextEditingController(); // Controller for email input
-  final TextEditingController _passwordController =
-      TextEditingController(); // Controller for password input
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
 
-  bool _isLoading = false; //  loading indicator
+  bool _isLoading = false;
   final _supabase = Supabase.instance.client;
 
   // Login function
@@ -28,7 +26,7 @@ class _LoginPageState extends State<LoginPage> {
     String password = _passwordController.text.trim();
 
     setState(() {
-      _isLoading = true; // Start loading
+      _isLoading = true;
     });
 
     try {
@@ -39,25 +37,23 @@ class _LoginPageState extends State<LoginPage> {
       );
 
       if (response.user != null) {
-        // Navigate to welcome page on success
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => Homepage()),
         );
       }
 
-      // Clear input fields after login
       _emailController.clear();
       _passwordController.clear();
     } on AuthApiException catch (e) {
-      //Error message if login fails
+      //Error message(login fails)
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(e.message)));
     } finally {
       if (mounted) {
         setState(() {
-          _isLoading = false; // Stop loading
+          _isLoading = false;
         });
       }
     }

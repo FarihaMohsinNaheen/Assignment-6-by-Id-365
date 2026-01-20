@@ -25,7 +25,7 @@ class _RegisterPageState extends State<RegisterPage> {
     setState(() => _isLoading = true);
 
     try {
-      // Sign up user (email confirmation will be sent)
+      //email confirmation(sent)
       final response = await _supabase.auth.signUp(
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
@@ -33,13 +33,11 @@ class _RegisterPageState extends State<RegisterPage> {
       final user = response.user;
       if (user == null) throw Exception("User creation failed");
 
-      // Insert user profile
       await _supabase.from('profile').insert({
         'id': user.id,
         'name': _nameController.text.trim(),
       });
 
-      // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -57,7 +55,7 @@ class _RegisterPageState extends State<RegisterPage> {
       _formKey.currentState?.reset();
       setState(() {});
 
-      // Wait before navigating to LoginPage
+      // Wait before going to LoginPage
       await Future.delayed(const Duration(seconds: 4));
       if (!mounted) return;
       Navigator.pushReplacement(
@@ -83,9 +81,8 @@ class _RegisterPageState extends State<RegisterPage> {
       body: Center(
         child: Stack(
           children: [
-            // Background image
             Image.asset(
-              "assets/images/g8.jpg", // Replace with your image
+              "assets/images/g8.jpg",
               height: 1000,
               width: 1200,
               fit: BoxFit.contain,
@@ -153,8 +150,9 @@ class _RegisterPageState extends State<RegisterPage> {
                             hintText: "Enter Password",
                             prefixIcon: Icons.lock,
                             validator: (v) {
-                              if (v == null || v.length < 8)
+                              if (v == null || v.length < 8) {
                                 return "Minimum 8 characters";
+                              }
                               return null;
                             },
                           ),
@@ -168,8 +166,9 @@ class _RegisterPageState extends State<RegisterPage> {
                             hintText: "Confirm Password",
                             prefixIcon: Icons.lock,
                             validator: (v) {
-                              if (v != _passwordController.text)
+                              if (v != _passwordController.text) {
                                 return "Passwords do not match";
+                              }
                               return null;
                             },
                           ),

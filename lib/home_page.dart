@@ -20,7 +20,7 @@ class _HomepageState extends State<Homepage> {
   List<String> cartItemNames = [];
   List<double> cartItemPrices = [];
 
-  // Image size
+  //size of image
   final double itemImageHeight = 250;
   final double itemImageWidth = 300;
 
@@ -174,7 +174,7 @@ class _HomepageState extends State<Homepage> {
         ),
       ),
 
-      // Grocery Grid
+      //all Grocery items
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: GridView.count(

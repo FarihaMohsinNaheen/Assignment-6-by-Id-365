@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:project_practice/orderconfirm_page.dart';
 
-// Model for each cart item
 class CartItem {
   String name;
-  double price; // current total price for quantity
-  double unitPrice; // original price per item
+  double price; //total price of per item
+  double unitPrice; //per item price
   int quantity;
 
   CartItem({required this.name, required this.unitPrice, this.quantity = 1})
@@ -117,7 +116,7 @@ class _CartPageState extends State<CartPage> {
                         onPressed: () => decrementQuantity(index),
                       ),
 
-                      // Quantity display
+                      // Quantity of items
                       Text(" ${item.quantity} "),
 
                       // + button
@@ -151,7 +150,7 @@ class _CartPageState extends State<CartPage> {
           ),
           const SizedBox(height: 20),
 
-          // Form for phone and address
+          //Phone and Address
           Form(
             key: _formKey,
             child: Column(

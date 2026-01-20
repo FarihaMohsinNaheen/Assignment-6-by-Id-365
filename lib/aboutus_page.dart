@@ -13,13 +13,13 @@ class AboutusPage extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20), // normal padding
+          padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               // App Name
               Padding(
-                padding: const EdgeInsets.only(bottom: 20), // simple spacing
+                padding: const EdgeInsets.only(bottom: 20),
                 child: const Text(
                   "Green Basket",
                   style: TextStyle(

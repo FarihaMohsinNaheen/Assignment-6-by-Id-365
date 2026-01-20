@@ -19,7 +19,6 @@ class Welcomepage extends StatelessWidget {
             right: 20,
             child: Column(
               children: [
-                // App name
                 Text(
                   "Green Basket",
                   textAlign: TextAlign.center,
@@ -32,7 +31,6 @@ class Welcomepage extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                // Welcome text
                 Text(
                   "Hello Shopper! Let's fill your cart",
                   textAlign: TextAlign.center,
